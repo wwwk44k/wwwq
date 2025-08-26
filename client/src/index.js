@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 import App from './App';
 import UserStore from "./store/UserStore";
 import AccountStore from "./store/AccountStore";
-import { Context } from "./index";
+import { Context } from './context';
 
 ReactDOM.render(
   <Context.Provider value={{

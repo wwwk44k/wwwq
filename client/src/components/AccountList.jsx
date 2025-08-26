@@ -1,8 +1,11 @@
 import { observer } from "mobx-react-lite";
-import { Context } from "../index";
+import { Context } from "../context";
 import { useContext } from "react";
-import { toast } from 'react-toastify';
 import { addToCart } from "../http/accountAPI";
+
+// Simple fallback notifications without react-toastify to avoid extra deps
+const notifySuccess = (msg) => alert(msg);
+const notifyError = (msg) => alert(msg);
 
 const AccountList = observer(() => {
   const { account, user } = useContext(Context);
@@ -10,12 +13,12 @@ const AccountList = observer(() => {
   const handleAddToCart = async (accountId) => {
     try {
       await addToCart(accountId);
-      toast.success('Аккаунт добавлен в корзину');
+      notifySuccess('Аккаунт добавлен в корзину');
       
       // Обновляем данные пользователя чтобы получить обновленную корзину
       user.checkAuth();
     } catch (e) {
-      toast.error(e.response?.data?.message || 'Ошибка добавления в корзину');
+      notifyError(e.response?.data?.message || 'Ошибка добавления в корзину');
     }
   };
 

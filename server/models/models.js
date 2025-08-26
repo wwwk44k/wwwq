@@ -41,4 +41,6 @@ Account.belongsToMany(User, {
 Account.belongsTo(User, { as: 'buyer', foreignKey: 'buyerId' });
 User.hasMany(Account, { as: 'purchases', foreignKey: 'buyerId' });
 
-module.exports = { User, Account, sequelize };
+const CartItems = sequelize.models.CartItems;
+
+module.exports = { User, Account, CartItems, sequelize };

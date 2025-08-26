@@ -3,7 +3,7 @@ import { BrowserRouter } from "react-router-dom";
 import AppRouter from "./components/AppRouter";
 import NavBar from "./components/Navbar";
 import { observer } from "mobx-react-lite";
-import { Context } from "./index";
+import { Context } from "./context";
 import { check } from "./http/userAPI";
 import { Spinner } from "react-bootstrap";
 

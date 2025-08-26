@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Navbar, Nav, Container, Button } from 'react-bootstrap';
-import { Context } from '../index';
+import { Context } from '../context';
 import { observer } from 'mobx-react-lite';
 import { useNavigate } from 'react-router-dom';
 import { LOGIN_ROUTE, ACCOUNT_ROUTE, CART_ROUTE } from '../utils/consts';

@@ -1,5 +1,6 @@
 const { User } = require('../models/models');
 const { v4: uuidv4 } = require('uuid');
+const isProd = process.env.NODE_ENV === 'production';
 
 const sessionMiddleware = async (req, res, next) => {
     try {
@@ -12,10 +13,10 @@ const sessionMiddleware = async (req, res, next) => {
             
             // Устанавливаем куку в ответ
             res.cookie('sessionId', sessionId, {
-                maxAge: 1000 * 60 * 60 * 24 * 30, // 30 дней
+                maxAge: 1000 * 60 * 60 * 24 * 30,
                 httpOnly: true,
-                sameSite: 'none', // ✅ ИЗМЕНИТЕ на 'none'
-                secure: true      // ✅ ДОБАВЬТЕ для кросс-доменных запросов
+                sameSite: isProd ? 'none' : 'lax',
+                secure: isProd
             });
             
             req.user = newUser;
@@ -37,8 +38,8 @@ const sessionMiddleware = async (req, res, next) => {
         res.cookie('sessionId', newSessionId, {
             maxAge: 1000 * 60 * 60 * 24 * 30,
             httpOnly: true,
-            sameSite: 'none', // ✅ ИЗМЕНИТЕ на 'none'
-            secure: true      // ✅ ДОБАВЬТЕ для кросс-доменных запросов
+            sameSite: isProd ? 'none' : 'lax',
+            secure: isProd
         });
         
         req.user = newUser;

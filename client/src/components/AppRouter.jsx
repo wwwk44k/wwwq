@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
-import { Context } from '../index';
+import { Context } from '../context';
 import { observer } from 'mobx-react-lite';
 import { authRoutes, publicRoutes } from '../routes';
 import { ACCOUNT_ROUTE } from '../utils/consts';
