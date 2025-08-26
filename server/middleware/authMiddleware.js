@@ -1,18 +1,7 @@
-const jwt = require('jsonwebtoken')
-
+// Теперь это просто проверка, что пользователь есть в запросе
 module.exports = function (req, res, next) {
-    if (req.method === "OPTIONS") {
-        next()
+    if (!req.user) {
+        return res.status(500).json({ message: 'Ошибка сессии' });
     }
-    try {
-        const token = req.headers.authorization.split(' ')[1] // Bearer asfasnfkajsfnjk
-        if (!token) {
-            return res.status(401).json({message: "Не авторизован"})
-        }
-        const decoded = jwt.verify(token, process.env.SECRET_KEY)
-        req.user = decoded
-        next()
-    } catch (e) {
-        res.status(401).json({message: "Не авторизован"})
-    }
+    next();
 };

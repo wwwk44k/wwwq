@@ -1,10 +1,8 @@
-const Router = require('express')
-const router = new Router()
-const userController = require('../controllers/userController')
-const authMiddleware = require('../middleware/authMiddleware')
+const Router = require('express');
+const router = new Router();
+const userController = require('../controllers/userController');
 
-router.post('/registration', userController.registration)
-router.post('/login', userController.login)
-router.get('/auth', authMiddleware, userController.check)
+router.post('/email', userController.attachEmail); // Привязка email
+router.get('/me', userController.getMe); // Получение данных пользователя
 
-module.exports = router
+module.exports = router;

@@ -1,18 +1,16 @@
-import React, {createContext} from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
 import UserStore from "./store/UserStore";
-import DeviceStore from "./store/DeviceStore";
-
-export const Context = createContext(null)
+import AccountStore from "./store/AccountStore";
+import { Context } from "./index";
 
 ReactDOM.render(
-    <Context.Provider value={{
-        user: new UserStore(),
-        device: new DeviceStore(),
-    }}>
-        <App />
-    </Context.Provider>,
+  <Context.Provider value={{
+    user: new UserStore(),
+    account: new AccountStore()
+  }}>
+    <App />
+  </Context.Provider>,
   document.getElementById('root')
 );
-

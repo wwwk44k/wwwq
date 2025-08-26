@@ -1,36 +1,15 @@
-import Admin from "./pages/Admin";
-import {ADMIN_ROUTE, BASKET_ROUTE, DEVICE_ROUTE, LOGIN_ROUTE, REGISTRATION_ROUTE, SHOP_ROUTE} from "./utils/consts";
-import Basket from "./pages/Basket";
-import Shop from "./pages/Shop";
-import Auth from "./pages/Auth";
-import DevicePage from "./pages/DevicePage";
+import AccountPage from './pages/AccountPage';
+import CartPage from './pages/CartPage';
+import AuthPage from './pages/AuthPage';
+import MainPage from './pages/MainPage';
+import { ACCOUNT_ROUTE, CART_ROUTE, LOGIN_ROUTE } from './utils/consts';
 
 export const authRoutes = [
-    {
-        path: ADMIN_ROUTE,
-        Component: Admin
-    },
-    {
-        path: BASKET_ROUTE,
-        Component: Basket
-    },
-]
+  { path: ACCOUNT_ROUTE, Component: AccountPage },
+  { path: CART_ROUTE, Component: CartPage }
+];
 
 export const publicRoutes = [
-    {
-        path: SHOP_ROUTE,
-        Component: Shop
-    },
-    {
-        path: LOGIN_ROUTE,
-        Component: Auth
-    },
-    {
-        path: REGISTRATION_ROUTE,
-        Component: Auth
-    },
-    {
-        path: DEVICE_ROUTE + '/:id',
-        Component: DevicePage
-    },
-]
+  { path: '/', Component: MainPage },
+  { path: LOGIN_ROUTE, Component: AuthPage }
+];

@@ -1,90 +1,44 @@
-const sequelize = require('../db')
-const {DataTypes} = require('sequelize')
+const { DataTypes } = require('sequelize');
+const sequelize = require('../db');
 
-const User = sequelize.define('user', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    email: {type: DataTypes.STRING, unique: true,},
-    password: {type: DataTypes.STRING},
-    role: {type: DataTypes.STRING, defaultValue: "USER"},
-})
+const User = sequelize.define('User', {
+  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+  email: { type: DataTypes.STRING, unique: true, allowNull: true }, // Почта не обязательна
+  sessionId: { type: DataTypes.STRING, unique: true }, // Уникальный идентификатор сессии
+  role: { type: DataTypes.STRING, defaultValue: 'USER' },
+}, {
+  indexes: [
+    {
+      unique: true,
+      fields: ['sessionId'] // Индекс для быстрого поиска по sessionId
+    }
+  ]
+});
 
-const Basket = sequelize.define('basket', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-})
+const Account = sequelize.define('Account', {
+  id: { type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true },
+  platform: { type: DataTypes.STRING, allowNull: false, values: ['reddit', 'instagram'] },
+  username: { type: DataTypes.STRING, unique: true, allowNull: false },
+  followers: { type: DataTypes.INTEGER, defaultValue: 0 },
+  posts: { type: DataTypes.INTEGER, defaultValue: 0 },
+  age: { type: DataTypes.STRING },
+  price: { type: DataTypes.FLOAT },
+  isSold: { type: DataTypes.BOOLEAN, defaultValue: false },
+  buyerId: { type: DataTypes.INTEGER, allowNull: true } // ID пользователя, который купил аккаунт
+});
 
-const BasketDevice = sequelize.define('basket_device', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-})
+// Связь для корзины
+User.belongsToMany(Account, {
+  through: 'CartItems',
+  as: 'cart'
+});
+Account.belongsToMany(User, {
+  through: 'CartItems',
+  as: 'inCartOf'
+});
 
-const Device = sequelize.define('device', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    name: {type: DataTypes.STRING, unique: true, allowNull: false},
-    price: {type: DataTypes.INTEGER, allowNull: false},
-    rating: {type: DataTypes.INTEGER, defaultValue: 0},
-    img: {type: DataTypes.STRING, allowNull: false},
-})
+// Связь для покупок
+Account.belongsTo(User, { as: 'buyer', foreignKey: 'buyerId' });
+User.hasMany(Account, { as: 'purchases', foreignKey: 'buyerId' });
 
-const Type = sequelize.define('type', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    name: {type: DataTypes.STRING, unique: true, allowNull: false},
-})
-
-const Brand = sequelize.define('brand', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    name: {type: DataTypes.STRING, unique: true, allowNull: false},
-})
-
-const Rating = sequelize.define('rating', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    rate: {type: DataTypes.INTEGER, allowNull: false},
-})
-
-const DeviceInfo = sequelize.define('device_info', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-    title: {type: DataTypes.STRING, allowNull: false},
-    description: {type: DataTypes.STRING, allowNull: false},
-})
-
-const TypeBrand = sequelize.define('type_brand', {
-    id: {type: DataTypes.INTEGER, primaryKey: true, autoIncrement: true},
-})
-
-
-User.hasOne(Basket)
-Basket.belongsTo(User)
-
-User.hasMany(Rating)
-Rating.belongsTo(User)
-
-Basket.hasMany(BasketDevice)
-BasketDevice.belongsTo(Basket)
-
-Type.hasMany(Device)
-Device.belongsTo(Type)
-
-Brand.hasMany(Device)
-Device.belongsTo(Brand)
-
-Device.hasMany(Rating)
-Rating.belongsTo(Device)
-
-Device.hasMany(BasketDevice)
-BasketDevice.belongsTo(Device)
-
-Device.hasMany(DeviceInfo, {as: 'info'});
-DeviceInfo.belongsTo(Device)
-
-Type.belongsToMany(Brand, {through: TypeBrand })
-Brand.belongsToMany(Type, {through: TypeBrand })
-
-module.exports = {
-    User,
-    Basket,
-    BasketDevice,
-    Device,
-    Type,
-    Brand,
-    Rating,
-    TypeBrand,
-    DeviceInfo
-}
+module.exports = { User, Account, sequelize };

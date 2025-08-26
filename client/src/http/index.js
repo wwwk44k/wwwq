@@ -1,21 +1,15 @@
-import axios from "axios";
+import axios from 'axios';
 
 const $host = axios.create({
-    baseURL: process.env.REACT_APP_API_URL
-})
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
+  withCredentials: true // ✅ ОБЯЗАТЕЛЬНО для кук!
+});
 
 const $authHost = axios.create({
-    baseURL: process.env.REACT_APP_API_URL
-})
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:5000/api',
+  withCredentials: true // ✅ ОБЯЗАТЕЛЬНО для кук!
+});
 
-const authInterceptor = config => {
-    config.headers.authorization = `Bearer ${localStorage.getItem('token')}`
-    return config
-}
+// Для сессий не нужен interceptor, куки передаются автоматически
 
-$authHost.interceptors.request.use(authInterceptor)
-
-export {
-    $host,
-    $authHost
-}
+export { $host, $authHost };
