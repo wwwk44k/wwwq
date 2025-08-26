@@ -14,7 +14,6 @@ router.post('/',
 );
 
 router.get('/', accountController.getAll);
-router.post('/:id/add-to-cart', authMiddleware, accountController.addToCart);
 router.post('/:id/cart', authMiddleware, accountController.addToCart);
 router.post('/:id/buy', authMiddleware, accountController.buy);
 

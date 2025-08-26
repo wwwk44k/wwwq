@@ -1,6 +1,7 @@
 const { Account, User, CartItems } = require('../models/models');
 const ApiError = require('../error/ApiError');
 const { Op } = require('sequelize');
+const CartItems = sequelize.models.CartItems;
 
 class AccountController {
     // create и getAll остаются без изменений

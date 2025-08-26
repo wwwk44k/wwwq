@@ -14,8 +14,8 @@ const sessionMiddleware = async (req, res, next) => {
             res.cookie('sessionId', sessionId, {
                 maxAge: 1000 * 60 * 60 * 24 * 30, // 30 дней
                 httpOnly: true,
-                sameSite: 'none', // ✅ ИЗМЕНИТЕ на 'none'
-                secure: true      // ✅ ДОБАВЬТЕ для кросс-доменных запросов
+                sameSite: 'lax', 
+                secure: false      
             });
             
             req.user = newUser;

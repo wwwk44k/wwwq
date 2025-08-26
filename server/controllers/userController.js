@@ -1,4 +1,4 @@
-const { User } = require('../models/models');
+const { User, Account } = require('../models/models'); // ✅ Добавьте Account
 const ApiError = require('../error/ApiError');
 const { Op } = require('sequelize');
 
