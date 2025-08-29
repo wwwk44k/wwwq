@@ -3,6 +3,8 @@ const router = new Router();
 const accountController = require('../controllers/accountController');
 const authMiddleware = require('../middleware/authMiddleware');
 const checkRoleMiddleware = require('../middleware/checkRoleMiddleware');
+const validate = require('../middleware/validate'); // ✅ Добавить
+const { accountCreateSchema } = require('../validation/schemas'); // ✅ Добавить
 
 // Убедитесь, что accountController.create существует
 console.log('Create method exists:', typeof accountController.create === 'function');
@@ -10,6 +12,7 @@ console.log('Create method exists:', typeof accountController.create === 'functi
 router.post('/', 
   authMiddleware, 
   checkRoleMiddleware('ADMIN'), 
+  validate(accountCreateSchema), // ✅ Добавить валидацию
   accountController.create
 );
 
